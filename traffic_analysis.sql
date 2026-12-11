@@ -184,12 +184,32 @@ STATEN ISLA...*/
 
 /*Найдите 10 улиц или перекрестков с наибольшим количеством дорожно-транспортных происшествий.*/
 
-Create or replace view топ_10_перекрество_с_аварией AS 
+drop view топ_10_перекрество_с_аварией
+
+CREATE OR REPLACE VIEW топ_10_перекрестков AS
+
 SELECT
     ON_STREET_NAME,
-    COUNT(*) AS количество_ДТП
+    CROSS_STREET_NAME,
+    COUNT(DISTINCT COLLISION_ID) AS количество_ДТП
 FROM Motor_Crashes
 WHERE ON_STREET_NAME IS NOT NULL
+  AND CROSS_STREET_NAME IS NOT NULL
+  AND COLLISION_ID IS NOT NULL
+GROUP BY
+    ON_STREET_NAME,
+    CROSS_STREET_NAME
+ORDER BY количество_ДТП DESC
+LIMIT 10;
+
+CREATE OR REPLACE VIEW топ_10_улиц AS
+
+SELECT
+    ON_STREET_NAME AS улица,
+    COUNT(DISTINCT COLLISION_ID) AS количество_ДТП
+FROM Motor_Crashes
+WHERE ON_STREET_NAME IS NOT NULL
+  AND COLLISION_ID IS NOT NULL
 GROUP BY ON_STREET_NAME
 ORDER BY количество_ДТП DESC
 LIMIT 10;
@@ -237,6 +257,7 @@ ORDER BY количество DESC;
 
 /* Определите 5 основных причин аварий.*/
 
+  drop view 
  Create or replace view топ_5_причин_аварий as 
 
 WITH total AS (
@@ -311,14 +332,18 @@ limit 5;
 
 /* Проанализируйте общее количесвто пострадавших и погибших по районам */ 
 
- Create or replace view количесвто_постр_погибших as 
+ drop view количество_постр_погибших
 
-select BOROUGH, count(NUMBER_OF_PERSONS_INJURED) as раненый, 
- count (NUMBER_OF_PERSONS_KILLED) as убитый 
+CREATE OR REPLACE VIEW количество_постр_погибших AS
+
+SELECT
+coalesce (nullif(trim(BOROUGH),''),'UNKNOW') AS Borough,
+ SUM(COALESCE(NUMBER_OF_PERSONS_INJURED, 0)) AS раненый,
+    SUM(COALESCE(NUMBER_OF_PERSONS_KILLED, 0)) AS убитый
 from Motor_Crashes
-where BOROUGH is not null 
-group by BOROUGH 
-order by  раненый, убитый asc; 
+group by 1
+order by раненый desc 
+
 
 /* Разделите пещеходов, велосипедистов и автомобилистов, чтобы определить, какие группы больше 
 всего пострадают */
@@ -410,3 +435,17 @@ WHERE vehicle_type_code_1 IS NOT NULL
 
 GROUP BY vehicle_type_code_1
 ORDER BY погибшие DESC;
+
+
+select coalesce(nullif(trim(borough),''),'UNKNOW') AS borough ,
+sum(coalesce (number_of_persons_killed,0)) as total
+from Motor_Crashes
+group by 1
+order by 2 desc;
+
+
+SELECT
+    COUNT(*) AS unknown_accidents,
+    SUM(COALESCE(number_of_persons_killed, 0)) AS unknown_fatalities
+FROM public.motor_crashes
+WHERE borough IS NULL OR TRIM(borough) = '';
