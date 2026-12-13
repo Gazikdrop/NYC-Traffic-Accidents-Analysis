@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.36163941535983,
+            "y": 86
+          },
+          "nodeIndex": "public количество_аварий_за_год",
+          "nodeLineageTag": "4c8bbc1c-3007-45a0-8eba-0f82963c8d74",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.1847511806298,
+            "y": 22.675007367565
+          },
+          "nodeIndex": "public количество_аварий_по_районам",
+          "nodeLineageTag": "5d815a35-48f8-45b3-9c88-ecd9451849ca",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -8.259883455093302
+          },
+          "nodeIndex": "public количество_постр_погибших",
+          "nodeLineageTag": "dc10403c-935b-4ca3-9f0f-885573b8cdbe",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3616394153598,
+            "y": 74
+          },
+          "nodeIndex": "public кто_попадает_чаще",
+          "nodeLineageTag": "c2ecf9bc-2271-4547-9f76-9b0f2ebd984f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3616394153598,
+            "y": 74
+          },
+          "nodeIndex": "public сравнение_фактор_в_раз_районов",
+          "nodeLineageTag": "476fb0fd-6666-4e83-a3c7-59477cd3bccd",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.3616394153598,
+            "y": 74
+          },
+          "nodeIndex": "public топ_10_перекрестков",
+          "nodeLineageTag": "2e7e72fc-67c2-4300-a055-af27de36579b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.3616394153598,
+            "y": 86
+          },
+          "nodeIndex": "public топ_5_причин_аварий",
+          "nodeLineageTag": "43d56345-6c6e-495b-8746-5c199cb1f27c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.36163941535983,
+            "y": -50
+          },
+          "nodeIndex": "public motor_crashes",
+          "nodeLineageTag": "b93c42d8-2745-4659-9611-60494f7f6630",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.3616394153596,
+            "y": 86
+          },
+          "nodeIndex": "public vehicle_types",
+          "nodeLineageTag": "a4aae07e-0a91-43cd-96e0-bf3eaab9f400",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Все таблицы",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Все таблицы",
+  "defaultDiagram": "Все таблицы"
+}

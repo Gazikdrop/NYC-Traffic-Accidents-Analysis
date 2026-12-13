@@ -1,0 +1,296 @@
+table 'public motor_crashes'
+	lineageTag: b93c42d8-2745-4659-9611-60494f7f6630
+
+	measure Boroughs =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public motor_crashes'[BOROUGH]),
+			    'public motor_crashes'[BOROUGH] <> BLANK()
+			)
+		formatString: 0
+		lineageTag: 240c964d-cacb-4f79-9dbe-fe715ebd8ee2
+
+	measure Intersection =
+			
+			'public motor_crashes'[ON_STREET_NAME]
+			& " & " &
+			Motor_Crashes[CROSS_STREET_NAME]
+		lineageTag: 3714f961-5c60-4f3d-a828-fad21ee9e3d3
+
+	measure Intersecmmion =
+			
+			public motor_crashes[ON_STREET_NAME]
+			& " & " &
+			'public motor_crashes'[CROSS_STREET_NAME]
+		lineageTag: 57696730-2487-4315-895a-9487b24eb038
+
+	column crash_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 27a49354-bdd1-47b3-a745-4ad727f9649d
+		summarizeBy: none
+		sourceColumn: crash_date
+
+		variation Изменение
+			isDefault
+			relationship: 45c54a33-9446-452b-b8c7-16669f112972
+			defaultHierarchy: LocalDateTable_0937e55d-451e-4bf1-b462-222034600392.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column crash_time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 50de1735-2ac0-4866-a22b-b5b5dbb39ec1
+		summarizeBy: none
+		sourceColumn: crash_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column borough
+		dataType: string
+		lineageTag: 3c693183-6c15-44ae-87ed-36a9fa2e1106
+		summarizeBy: none
+		sourceColumn: borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code
+		dataType: string
+		lineageTag: 1e18dd73-8b50-4740-ade0-c2ff00b3aca0
+		summarizeBy: none
+		sourceColumn: zip_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 91d2536e-b714-4747-8093-a871a2595505
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: d4347166-2322-4ffc-a4aa-b2d8418a0655
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column locations
+		dataType: string
+		lineageTag: bf4fb233-f1a7-4f92-8303-07736c4384d0
+		summarizeBy: none
+		sourceColumn: locations
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_street_name
+		dataType: string
+		lineageTag: 54a4ba33-7e7f-4d57-b497-7828f05a1e64
+		summarizeBy: none
+		sourceColumn: on_street_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cross_street_name
+		dataType: string
+		lineageTag: 37603328-9299-4888-8efc-d648c1fc0727
+		summarizeBy: none
+		sourceColumn: cross_street_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column off_street_name
+		dataType: string
+		lineageTag: dfe4b6a2-515c-4392-bf12-86fb3dfb3116
+		summarizeBy: none
+		sourceColumn: off_street_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_persons_injured
+		dataType: int64
+		formatString: 0
+		lineageTag: d9c8d7c8-f65b-4737-a5f2-b25f0135ac54
+		summarizeBy: sum
+		sourceColumn: number_of_persons_injured
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_persons_killed
+		dataType: int64
+		formatString: 0
+		lineageTag: 14a7566b-65c2-4420-8bdd-ee76865f4d7a
+		summarizeBy: sum
+		sourceColumn: number_of_persons_killed
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_pedestrians_injured
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c530b26-42ca-47d9-bd4f-e4429b2d1828
+		summarizeBy: sum
+		sourceColumn: number_of_pedestrians_injured
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_pedestrians_killed
+		dataType: int64
+		formatString: 0
+		lineageTag: 962a0f0c-6bca-4624-855b-ec3ab5429543
+		summarizeBy: sum
+		sourceColumn: number_of_pedestrians_killed
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_cyclist_injured
+		dataType: int64
+		formatString: 0
+		lineageTag: 74663213-b20e-499c-993a-82b218639b64
+		summarizeBy: sum
+		sourceColumn: number_of_cyclist_injured
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_cyclist_killed
+		dataType: int64
+		formatString: 0
+		lineageTag: a06f3f34-19d1-4f7f-8603-d2a06bfc8bcd
+		summarizeBy: sum
+		sourceColumn: number_of_cyclist_killed
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_motorist_injured
+		dataType: int64
+		formatString: 0
+		lineageTag: cb639bbc-00c6-4cf2-8b7f-af39179ee612
+		summarizeBy: sum
+		sourceColumn: number_of_motorist_injured
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_motorist_killed
+		dataType: int64
+		formatString: 0
+		lineageTag: 96f7253c-e638-4365-bc85-ce9045013676
+		summarizeBy: sum
+		sourceColumn: number_of_motorist_killed
+
+		annotation SummarizationSetBy = Automatic
+
+	column contributing_factor_vehicle_1
+		dataType: string
+		lineageTag: 37586171-82ae-424e-982d-24e8d9cf18c2
+		summarizeBy: none
+		sourceColumn: contributing_factor_vehicle_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column contributing_factor_vehicle_2
+		dataType: string
+		lineageTag: e5d06b97-d0f0-4ab4-986f-29e5f7b07359
+		summarizeBy: none
+		sourceColumn: contributing_factor_vehicle_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column contributing_factor_vehicle_3
+		dataType: string
+		lineageTag: 04d8d544-b96f-4de8-8579-ea2e76886615
+		summarizeBy: none
+		sourceColumn: contributing_factor_vehicle_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column contributing_factor_vehicle_4
+		dataType: string
+		lineageTag: 37093b9c-0392-4b04-8eac-b6013fb15959
+		summarizeBy: none
+		sourceColumn: contributing_factor_vehicle_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column contributing_factor_vehicle_5
+		dataType: string
+		lineageTag: c386061a-d56a-4e16-9f27-99f147269be2
+		summarizeBy: none
+		sourceColumn: contributing_factor_vehicle_5
+
+		annotation SummarizationSetBy = Automatic
+
+	column collision_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 24bf00f5-2cec-4b47-a539-0a5e89b411ea
+		summarizeBy: distinctCount
+		sourceColumn: collision_id
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_type_code_1
+		dataType: string
+		lineageTag: e2c883e4-ebd3-4654-b70c-bef417848d90
+		summarizeBy: none
+		sourceColumn: vehicle_type_code_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type_code_2
+		dataType: string
+		lineageTag: cee667f6-0937-4b49-8be5-c4a57f980054
+		summarizeBy: none
+		sourceColumn: vehicle_type_code_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type_code_3
+		dataType: string
+		lineageTag: 07dbbe33-0e9b-4798-86c3-ea35430e1435
+		summarizeBy: none
+		sourceColumn: vehicle_type_code_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type_code_4
+		dataType: string
+		lineageTag: 50840e72-36d0-4aad-b4e9-3769eb31f4fd
+		summarizeBy: none
+		sourceColumn: vehicle_type_code_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type_code_5
+		dataType: string
+		lineageTag: 3bea8c79-bb48-4335-a460-45a2739d898b
+		summarizeBy: none
+		sourceColumn: vehicle_type_code_5
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public motor_crashes' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "DTP"),
+				    public_motor_crashes = Источник{[Schema="public",Item="motor_crashes"]}[Data],
+				    #"Измененный тип" = Table.TransformColumnTypes(public_motor_crashes,{{"crash_date", type date}})
+				in
+				    #"Измененный тип"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Навигация
+

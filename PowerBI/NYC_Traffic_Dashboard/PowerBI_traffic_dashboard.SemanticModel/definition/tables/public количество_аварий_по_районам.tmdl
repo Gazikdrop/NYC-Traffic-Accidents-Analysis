@@ -1,0 +1,33 @@
+table 'public количество_аварий_по_районам'
+	lineageTag: 5d815a35-48f8-45b3-9c88-ecd9451849ca
+
+	column borough
+		dataType: string
+		lineageTag: e95cea2d-4eb0-492a-b7f7-a8eecc2274d2
+		summarizeBy: none
+		sourceColumn: borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column количество_аварий
+		dataType: int64
+		formatString: 0
+		lineageTag: b74ec205-7d60-4d0a-a8b8-f4d7b5c46060
+		summarizeBy: none
+		sourceColumn: количество_аварий
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public количество_аварий_по_районам' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "DTP"),
+				    public_количество_аварий_по_районам = Источник{[Schema="public",Item="количество_аварий_по_районам"]}[Data]
+				in
+				    public_количество_аварий_по_районам
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+
