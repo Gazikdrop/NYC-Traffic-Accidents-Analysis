@@ -1,0 +1,41 @@
+table 'public топ_10_перекрестков'
+	lineageTag: 2e7e72fc-67c2-4300-a055-af27de36579b
+
+	column on_street_name
+		dataType: string
+		lineageTag: 85cedb8e-ece2-46c5-a15a-5056b6549456
+		summarizeBy: none
+		sourceColumn: on_street_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cross_street_name
+		dataType: string
+		lineageTag: 4cbba6d2-47f9-47e0-9a0b-7c327b49d79a
+		summarizeBy: none
+		sourceColumn: cross_street_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column количество_ДТП
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e6cbd58-bbdd-440f-b3bc-4c7d6aced9ff
+		summarizeBy: sum
+		sourceColumn: количество_ДТП
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public топ_10_перекрестков' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "DTP"),
+				    public_топ_10_перекрестков = Источник{[Schema="public",Item="топ_10_перекрестков"]}[Data]
+				in
+				    public_топ_10_перекрестков
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+

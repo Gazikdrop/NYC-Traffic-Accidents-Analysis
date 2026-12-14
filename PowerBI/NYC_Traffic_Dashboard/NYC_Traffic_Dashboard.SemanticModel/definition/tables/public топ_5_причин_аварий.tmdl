@@ -1,0 +1,33 @@
+table 'public топ_5_причин_аварий'
+	lineageTag: 43d56345-6c6e-495b-8746-5c199cb1f27c
+
+	column фактор
+		dataType: string
+		lineageTag: 5cc3c18e-6a02-47aa-beee-a84c3fc34573
+		summarizeBy: none
+		sourceColumn: фактор
+
+		annotation SummarizationSetBy = Automatic
+
+	column количество
+		dataType: int64
+		formatString: 0
+		lineageTag: 8585a6a3-d5a0-4628-8e13-bb3e1e966656
+		summarizeBy: sum
+		sourceColumn: количество
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public топ_5_причин_аварий' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "DTP"),
+				    public_топ_5_причин_аварий = Источник{[Schema="public",Item="топ_5_причин_аварий"]}[Data]
+				in
+				    public_топ_5_причин_аварий
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+
